@@ -1,6 +1,11 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import plannerNoir from "@/assets/planner-noir.jpg";
+import plannerTerracotta from "@/assets/planner-terracotta.jpg";
+import plannerSavane from "@/assets/planner-savane.jpg";
+import plannerVert from "@/assets/planner-vert.jpg";
+import plannerOr from "@/assets/planner-or.jpg";
 
 const ProductCarousel = () => {
   const products = [
@@ -8,31 +13,36 @@ const ProductCarousel = () => {
       name: "Le Classique Noir",
       price: "89€",
       description: "Cuir pleine fleur, 240 pages ivoire",
+      image: plannerNoir,
     },
     {
       name: "Terracotta Edition",
       price: "109€",
       description: "Édition limitée, motifs africains dorés",
+      image: plannerTerracotta,
     },
     {
       name: "Savane Premium",
       price: "129€",
       description: "Cuir véritable, reliure artisanale",
+      image: plannerSavane,
     },
     {
       name: "Héritage Vert",
       price: "99€",
       description: "Papier recyclé, couverture éco-responsable",
+      image: plannerVert,
     },
     {
       name: "Collection Or",
       price: "149€",
       description: "Détails dorés, édition prestige",
+      image: plannerOr,
     },
   ];
 
   return (
-    <section className="bg-background py-20">
+    <section id="products" className="bg-background py-20">
       <div className="container mx-auto px-4">
         <div className="mb-12 text-center">
           <h2 className="mb-4 font-playfair text-4xl font-bold text-foreground md:text-5xl">
@@ -55,7 +65,13 @@ const ProductCarousel = () => {
                   opacity: 0,
                 }}
               >
-                <div className="h-96 bg-gradient-to-br from-primary to-primary/60" />
+                <div className="h-96 overflow-hidden">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="h-full w-full object-cover transition-transform duration-300 hover:scale-110"
+                  />
+                </div>
                 <div className="space-y-4 p-6">
                   <div>
                     <h3 className="mb-2 font-playfair text-2xl font-bold text-foreground">

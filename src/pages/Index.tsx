@@ -1,3 +1,4 @@
+import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Collection from "@/components/Collection";
 import Story from "@/components/Story";
@@ -7,6 +8,7 @@ import Footer from "@/components/Footer";
 const Index = () => {
   return (
     <div className="scroll-smooth">
+      <Header />
       <Hero />
       <Collection />
       <Story />
