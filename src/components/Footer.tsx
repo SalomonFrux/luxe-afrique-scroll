@@ -1,0 +1,57 @@
+import { Instagram, Facebook, Mail } from "lucide-react";
+
+const Footer = () => {
+  return (
+    <footer className="bg-primary py-12 text-background">
+      <div className="container mx-auto px-4">
+        <div className="grid gap-8 md:grid-cols-4">
+          {/* Brand */}
+          <div className="space-y-4">
+            <h3 className="font-playfair text-3xl font-bold">YOS</h3>
+            <p className="font-inter text-sm text-background/80">
+              L'élégance africaine dans chaque page
+            </p>
+          </div>
+
+          {/* Collections */}
+          <div className="space-y-4">
+            <h4 className="font-inter text-lg font-semibold">Collections</h4>
+            <ul className="space-y-2 font-inter text-sm text-background/80">
+              <li className="cursor-pointer hover:text-background">Classique</li>
+              <li className="cursor-pointer hover:text-background">Cuir Premium</li>
+              <li className="cursor-pointer hover:text-background">Saisonniers</li>
+              <li className="cursor-pointer hover:text-background">Éditions Limitées</li>
+            </ul>
+          </div>
+
+          {/* À Propos */}
+          <div className="space-y-4">
+            <h4 className="font-inter text-lg font-semibold">À Propos</h4>
+            <ul className="space-y-2 font-inter text-sm text-background/80">
+              <li className="cursor-pointer hover:text-background">Notre Histoire</li>
+              <li className="cursor-pointer hover:text-background">Artisanat</li>
+              <li className="cursor-pointer hover:text-background">Durabilité</li>
+              <li className="cursor-pointer hover:text-background">Contact</li>
+            </ul>
+          </div>
+
+          {/* Social */}
+          <div className="space-y-4">
+            <h4 className="font-inter text-lg font-semibold">Suivez-nous</h4>
+            <div className="flex gap-4">
+              <Instagram className="h-6 w-6 cursor-pointer transition-colors hover:text-secondary" />
+              <Facebook className="h-6 w-6 cursor-pointer transition-colors hover:text-secondary" />
+              <Mail className="h-6 w-6 cursor-pointer transition-colors hover:text-secondary" />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12 border-t border-background/20 pt-8 text-center font-inter text-sm text-background/60">
+          <p>© 2025 YOS Planner. Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
