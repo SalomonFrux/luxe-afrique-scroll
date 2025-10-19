@@ -5,14 +5,27 @@ import { Button } from "@/components/ui/button";
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      const currentScrollY = window.scrollY;
+      
+      setIsScrolled(currentScrollY > 50);
+      
+      // Show header when scrolling down, hide when scrolling up
+      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        setIsVisible(false);
+      } else {
+        setIsVisible(true);
+      }
+      
+      setLastScrollY(currentScrollY);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [lastScrollY]);
 
   const scrollToSection = (sectionId: string) => {
     const section = document.getElementById(sectionId);
@@ -26,11 +39,13 @@ const Header = () => {
         isScrolled
           ? "bg-background/95 backdrop-blur-md shadow-md"
           : "bg-transparent"
-      }`}
+      } ${!isVisible ? "-translate-y-full" : "translate-y-0"}`}
     >
-      <nav className="container mx-auto flex items-center justify-between px-4 py-4">
+      <nav className="container mx-auto flex items-center justify-between px-4 py-8">
         {/* Logo */}
-        <div className="font-playfair text-2xl font-bold text-primary">
+        <div className={`font-playfair text-2xl font-bold transition-colors ${
+          isScrolled ? "text-primary" : "text-white drop-shadow-lg"
+        }`}>
           YOS Planner
         </div>
 
@@ -38,19 +53,31 @@ const Header = () => {
         <div className="hidden items-center gap-8 md:flex">
           <button
             onClick={() => scrollToSection("story")}
-            className="font-inter text-foreground transition-colors hover:text-primary"
+            className={`font-inter transition-colors ${
+              isScrolled 
+                ? "text-foreground hover:text-primary" 
+                : "text-white drop-shadow-lg hover:text-white/80"
+            }`}
           >
             À Propos
           </button>
           <button
             onClick={() => scrollToSection("collection")}
-            className="font-inter text-foreground transition-colors hover:text-primary"
+            className={`font-inter transition-colors ${
+              isScrolled 
+                ? "text-foreground hover:text-primary" 
+                : "text-white drop-shadow-lg hover:text-white/80"
+            }`}
           >
             Collection
           </button>
           <button
             onClick={() => scrollToSection("products")}
-            className="font-inter text-foreground transition-colors hover:text-primary"
+            className={`font-inter transition-colors ${
+              isScrolled 
+                ? "text-foreground hover:text-primary" 
+                : "text-white drop-shadow-lg hover:text-white/80"
+            }`}
           >
             Consulting
           </button>
@@ -60,7 +87,7 @@ const Header = () => {
         <Button
           variant="ghost"
           size="icon"
-          className="md:hidden"
+          className={`md:hidden ${isScrolled ? "" : "text-white hover:text-white/80"}`}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? <X /> : <Menu />}
