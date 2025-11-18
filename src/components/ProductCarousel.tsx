@@ -63,7 +63,7 @@ const ProductCarousel = () => {
               {products.map((product) => (
                 <Card
                   key={product.name}
-                  className="card-bounce inline-block w-80 flex-shrink-0 overflow-hidden border-none shadow-lg"
+                  className="card-bounce inline-block w-80 flex-shrink-0 overflow-hidden border-none bg-card shadow-lg"
                 >
                   <div className="h-96 overflow-hidden">
                     <img
