@@ -17,10 +17,10 @@ const Footer = () => {
           <div className="space-y-4">
             <h4 className="font-inter text-lg font-semibold">Collections</h4>
             <ul className="space-y-2 font-inter text-sm text-background/80">
-              <li className="cursor-pointer hover:text-background">Classique</li>
-              <li className="cursor-pointer hover:text-background">Cuir Premium</li>
-              <li className="cursor-pointer hover:text-background">Saisonniers</li>
-              <li className="cursor-pointer hover:text-background">Éditions Limitées</li>
+              <li className="animated-underline cursor-pointer hover:text-background">Classique</li>
+              <li className="animated-underline cursor-pointer hover:text-background">Cuir Premium</li>
+              <li className="animated-underline cursor-pointer hover:text-background">Saisonniers</li>
+              <li className="animated-underline cursor-pointer hover:text-background">Éditions Limitées</li>
             </ul>
           </div>
 
@@ -28,10 +28,10 @@ const Footer = () => {
           <div className="space-y-4">
             <h4 className="font-inter text-lg font-semibold">À Propos</h4>
             <ul className="space-y-2 font-inter text-sm text-background/80">
-              <li className="cursor-pointer hover:text-background">Notre Histoire</li>
-              <li className="cursor-pointer hover:text-background">Artisanat</li>
-              <li className="cursor-pointer hover:text-background">Durabilité</li>
-              <li className="cursor-pointer hover:text-background">Contact</li>
+              <li className="animated-underline cursor-pointer hover:text-background">Notre Histoire</li>
+              <li className="animated-underline cursor-pointer hover:text-background">Artisanat</li>
+              <li className="animated-underline cursor-pointer hover:text-background">Durabilité</li>
+              <li className="animated-underline cursor-pointer hover:text-background">Contact</li>
             </ul>
           </div>
 
@@ -39,9 +39,9 @@ const Footer = () => {
           <div className="space-y-4">
             <h4 className="font-inter text-lg font-semibold">Suivez-nous</h4>
             <div className="flex gap-4">
-              <Instagram className="h-6 w-6 cursor-pointer transition-colors hover:text-secondary" />
-              <Facebook className="h-6 w-6 cursor-pointer transition-colors hover:text-secondary" />
-              <Mail className="h-6 w-6 cursor-pointer transition-colors hover:text-secondary" />
+              <Instagram className="h-6 w-6 cursor-pointer transition-all duration-300 hover:scale-110 hover:text-secondary" />
+              <Facebook className="h-6 w-6 cursor-pointer transition-all duration-300 hover:scale-110 hover:text-secondary" />
+              <Mail className="h-6 w-6 cursor-pointer transition-all duration-300 hover:scale-110 hover:text-secondary" />
             </div>
           </div>
         </div>

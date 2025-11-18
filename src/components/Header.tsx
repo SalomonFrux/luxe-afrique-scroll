@@ -53,7 +53,7 @@ const Header = () => {
         <div className="hidden items-center gap-8 md:flex">
           <button
             onClick={() => scrollToSection("story")}
-            className={`font-inter transition-colors ${
+            className={`animated-underline font-inter transition-colors ${
               isScrolled 
                 ? "text-foreground hover:text-primary" 
                 : "text-white drop-shadow-lg hover:text-white/80"
@@ -63,7 +63,7 @@ const Header = () => {
           </button>
           <button
             onClick={() => scrollToSection("collection")}
-            className={`font-inter transition-colors ${
+            className={`animated-underline font-inter transition-colors ${
               isScrolled 
                 ? "text-foreground hover:text-primary" 
                 : "text-white drop-shadow-lg hover:text-white/80"
@@ -73,7 +73,7 @@ const Header = () => {
           </button>
           <button
             onClick={() => scrollToSection("products")}
-            className={`font-inter transition-colors ${
+            className={`animated-underline font-inter transition-colors ${
               isScrolled 
                 ? "text-foreground hover:text-primary" 
                 : "text-white drop-shadow-lg hover:text-white/80"
