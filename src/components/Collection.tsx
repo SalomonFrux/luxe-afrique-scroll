@@ -1,7 +1,11 @@
 import { Card } from "@/components/ui/card";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import collectionImage from "@/assets/collection-planners.jpg";
 
 const Collection = () => {
+  const titleRef = useScrollReveal();
+  const cardsRef = useScrollReveal(0.15);
+
   const collections = [
     {
       title: "Classique",
@@ -23,7 +27,7 @@ const Collection = () => {
   return (
     <section id="collection" className="min-h-screen bg-background py-20">
       <div className="container mx-auto px-4">
-        <div className="mb-16 text-center">
+        <div ref={titleRef} className="mb-16 text-center">
           <h2 className="mb-4 font-playfair text-4xl font-bold text-foreground md:text-5xl lg:text-6xl">
             Nos Collections
           </h2>
@@ -43,16 +47,11 @@ const Collection = () => {
         </div>
 
         {/* Collection Cards */}
-        <div className="grid gap-8 md:grid-cols-3">
-          {collections.map((collection, index) => (
+        <div ref={cardsRef} className="grid gap-8 md:grid-cols-3">
+          {collections.map((collection) => (
             <Card
               key={collection.title}
-              className="group cursor-pointer overflow-hidden border-none bg-card shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl"
-              style={{
-                animation: "slide-up 0.8s ease-out forwards",
-                animationDelay: `${index * 0.2}s`,
-                opacity: 0,
-              }}
+              className="card-bounce group cursor-pointer overflow-hidden border-none bg-card shadow-lg"
             >
               <div className={`h-48 bg-gradient-to-br ${collection.color} p-8 transition-all duration-300 group-hover:h-52`}>
                 <h3 className="font-playfair text-3xl font-bold text-background">

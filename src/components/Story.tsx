@@ -1,8 +1,12 @@
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import craftsmanshipImage from "@/assets/craftsmanship.jpg";
 
 const Story = () => {
+  const contentRef = useScrollReveal();
+  const statsRef = useScrollReveal(0.1);
+
   return (
-    <section className="relative min-h-screen overflow-hidden bg-secondary py-20">
+    <section id="story" className="relative min-h-screen overflow-hidden bg-secondary py-20">
       {/* Parallax Background */}
       <div className="absolute inset-0 opacity-30">
         <div
@@ -18,7 +22,7 @@ const Story = () => {
       <div className="container relative z-10 mx-auto px-4">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           {/* Text Content */}
-          <div className="space-y-6 text-background">
+          <div ref={contentRef} className="space-y-6 text-background">
             <h2 className="font-playfair text-4xl font-bold md:text-5xl lg:text-6xl">
               L'Âme Africaine
             </h2>
@@ -33,7 +37,7 @@ const Story = () => {
                 De Dakar à Johannesburg, nos ateliers perpétuent des traditions ancestrales tout en embrassant l'innovation moderne.
               </p>
             </div>
-            <div className="grid grid-cols-3 gap-4 pt-8">
+            <div ref={statsRef} className="grid grid-cols-3 gap-4 pt-8">
               <div className="text-center">
                 <div className="mb-2 font-playfair text-4xl font-bold">100%</div>
                 <div className="font-inter text-sm uppercase tracking-wider">Artisanal</div>
@@ -54,7 +58,7 @@ const Story = () => {
             <img
               src={craftsmanshipImage}
               alt="Artisanat YOS"
-              className="h-full w-full object-cover"
+              className="floating h-full w-full object-cover"
             />
           </div>
         </div>
