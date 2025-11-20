@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Target, Megaphone } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const ServicesCards = () => {
   const titleRef = useScrollReveal();
@@ -87,9 +88,11 @@ const ServicesCards = () => {
 
                 {/* Button */}
                 <div className="flex justify-center pt-4">
-                  <Button className="hover-magnetic bg-accent text-accent-foreground font-inter hover:bg-accent/90">
-                    Prendre un rendez-vous
-                  </Button>
+                  <Link to="/contact">
+                    <Button className="hover-magnetic bg-accent text-accent-foreground font-inter hover:bg-accent/90">
+                      Prendre un rendez-vous
+                    </Button>
+                  </Link>
                 </div>
               </div>
             </Card>

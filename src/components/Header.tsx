@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link, useLocation } from "react-router-dom";
 
 const Header = () => {
+  const location = useLocation();
+  const isHomePage = location.pathname === "/";
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
@@ -43,51 +46,67 @@ const Header = () => {
     >
       <nav className="container mx-auto flex items-center justify-between px-4 py-8">
         {/* Logo */}
-        <div className={`font-playfair text-2xl font-bold transition-colors ${
-          isScrolled ? "text-primary" : "text-white drop-shadow-lg"
+        <Link to="/" className={`font-playfair text-2xl font-bold transition-colors ${
+          isScrolled || !isHomePage ? "text-primary" : "text-white drop-shadow-lg"
         }`}>
           YOS Planner
-        </div>
+        </Link>
 
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-8 md:flex">
-          <button
-            onClick={() => scrollToSection("story")}
+          <Link
+            to="/"
             className={`animated-underline font-inter transition-colors ${
-              isScrolled 
+              isScrolled || !isHomePage
                 ? "text-foreground hover:text-primary" 
                 : "text-white drop-shadow-lg hover:text-white/80"
             }`}
           >
-            À Propos
-          </button>
-          <button
-            onClick={() => scrollToSection("collection")}
+            Accueil
+          </Link>
+          <Link
+            to="/mon-planner"
             className={`animated-underline font-inter transition-colors ${
-              isScrolled 
+              isScrolled || !isHomePage
                 ? "text-foreground hover:text-primary" 
                 : "text-white drop-shadow-lg hover:text-white/80"
             }`}
           >
-            Collection
-          </button>
+            Mon Planner
+          </Link>
           <button
-            onClick={() => scrollToSection("products")}
+            onClick={() => {
+              if (!isHomePage) {
+                window.location.href = "/#services";
+              } else {
+                scrollToSection("services");
+              }
+            }}
             className={`animated-underline font-inter transition-colors ${
-              isScrolled 
+              isScrolled || !isHomePage
                 ? "text-foreground hover:text-primary" 
                 : "text-white drop-shadow-lg hover:text-white/80"
             }`}
           >
-            Consulting
+            Services
           </button>
+          <Link
+            to="/contact"
+            className={`animated-underline font-inter transition-colors ${
+              isScrolled || !isHomePage
+                ? "text-foreground hover:text-primary" 
+                : "text-white drop-shadow-lg hover:text-white/80"
+            }`}
+          >
+            Contact
+          </Link>
         </div>
 
         {/* Mobile Menu Button */}
         <Button
           variant="ghost"
           size="icon"
-          className={`md:hidden ${isScrolled ? "" : "text-white hover:text-white/80"}`}
+          className={`md:hidden ${isScrolled || !isHomePage ? "" : "text-white hover:text-white/80"}`}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? <X /> : <Menu />}
@@ -98,24 +117,34 @@ const Header = () => {
       {isMobileMenuOpen && (
         <div className="animate-fade-in bg-background/95 backdrop-blur-md md:hidden">
           <div className="container mx-auto flex flex-col gap-4 px-4 py-6">
-            <button
-              onClick={() => scrollToSection("story")}
+            <Link
+              to="/"
+              onClick={() => setIsMobileMenuOpen(false)}
               className="font-inter text-left text-foreground transition-colors hover:text-primary"
             >
-              À Propos
-            </button>
-            <button
-              onClick={() => scrollToSection("collection")}
+              Accueil
+            </Link>
+            <Link
+              to="/mon-planner"
+              onClick={() => setIsMobileMenuOpen(false)}
               className="font-inter text-left text-foreground transition-colors hover:text-primary"
             >
-              Collection
-            </button>
-            <button
-              onClick={() => scrollToSection("products")}
+              Mon Planner
+            </Link>
+            <Link
+              to="/#services"
+              onClick={() => setIsMobileMenuOpen(false)}
               className="font-inter text-left text-foreground transition-colors hover:text-primary"
             >
-              Consulting
-            </button>
+              Services
+            </Link>
+            <Link
+              to="/contact"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="font-inter text-left text-foreground transition-colors hover:text-primary"
+            >
+              Contact
+            </Link>
           </div>
         </div>
       )}
