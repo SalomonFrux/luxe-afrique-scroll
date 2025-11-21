@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "react-router-dom";
+import { useCart } from "@/contexts/CartContext";
 
 const Header = () => {
   const location = useLocation();
@@ -10,6 +11,7 @@ const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+  const { totalItems } = useCart();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -100,17 +102,54 @@ const Header = () => {
           >
             Contact
           </Link>
+          <Link
+            to="/checkout"
+            className="relative"
+          >
+            <Button
+              variant="ghost"
+              size="icon"
+              className={`hover-magnetic relative ${
+                isScrolled || !isHomePage
+                  ? "text-foreground hover:text-primary" 
+                  : "text-white hover:text-white/80"
+              }`}
+            >
+              <ShoppingCart className="h-5 w-5" />
+              {totalItems > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                  {totalItems}
+                </span>
+              )}
+            </Button>
+          </Link>
         </div>
 
-        {/* Mobile Menu Button */}
-        <Button
-          variant="ghost"
-          size="icon"
-          className={`md:hidden ${isScrolled || !isHomePage ? "" : "text-white hover:text-white/80"}`}
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <X /> : <Menu />}
-        </Button>
+        {/* Mobile Actions */}
+        <div className="flex items-center gap-2 md:hidden">
+          <Link to="/checkout" className="relative">
+            <Button
+              variant="ghost"
+              size="icon"
+              className={`hover-magnetic relative ${isScrolled || !isHomePage ? "" : "text-white hover:text-white/80"}`}
+            >
+              <ShoppingCart className="h-5 w-5" />
+              {totalItems > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                  {totalItems}
+                </span>
+              )}
+            </Button>
+          </Link>
+          <Button
+            variant="ghost"
+            size="icon"
+            className={`${isScrolled || !isHomePage ? "" : "text-white hover:text-white/80"}`}
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? <X /> : <Menu />}
+          </Button>
+        </div>
       </nav>
 
       {/* Mobile Menu */}
