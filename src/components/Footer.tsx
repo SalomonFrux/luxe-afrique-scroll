@@ -1,4 +1,5 @@
 import { Instagram, Facebook, Mail } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -31,7 +32,11 @@ const Footer = () => {
               <li className="animated-underline cursor-pointer hover:text-background">Notre Histoire</li>
               <li className="animated-underline cursor-pointer hover:text-background">Artisanat</li>
               <li className="animated-underline cursor-pointer hover:text-background">Durabilité</li>
-              <li className="animated-underline cursor-pointer hover:text-background">Contact</li>
+              <li>
+                <Link to="/contact" className="animated-underline cursor-pointer hover:text-background">
+                  Contact
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -46,8 +51,23 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-background/20 pt-8 text-center font-inter text-sm text-background/60">
-          <p>© 2025 YOS Planner. Tous droits réservés.</p>
+        <div className="mt-12 border-t border-background/20 pt-8">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="font-inter text-sm text-background/60">
+              © 2025 YOS Planner. Tous droits réservés.
+            </p>
+            <div className="flex gap-6 font-inter text-sm text-background/80">
+              <Link to="/privacy-policy" className="animated-underline hover:text-background">
+                Politique de confidentialité
+              </Link>
+              <Link to="/cookie-policy" className="animated-underline hover:text-background">
+                Cookies
+              </Link>
+              <Link to="/terms-conditions" className="animated-underline hover:text-background">
+                CGV
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </footer>
