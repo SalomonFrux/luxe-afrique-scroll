@@ -1,12 +1,13 @@
-import { Card } from "@/components/ui/card";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { Target, Megaphone } from "lucide-react";
+import { Target, Megaphone, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const ServicesCards = () => {
   const titleRef = useScrollReveal();
   const cardsRef = useScrollReveal(0.15);
+  const [openService, setOpenService] = useState<string | null>(null);
 
   const services = [
     {
@@ -35,67 +36,76 @@ const ServicesCards = () => {
     },
   ];
 
+  const toggleService = (title: string) => {
+    setOpenService(openService === title ? null : title);
+  };
+
   return (
     <section className="bg-secondary/5 py-20">
       <div className="container mx-auto px-4">
-        <div ref={titleRef} className="mb-16 text-center">
+        <div ref={titleRef} className="mb-12 text-center">
           <h2 className="mb-4 font-playfair text-4xl font-bold text-foreground md:text-5xl">
-            Besoin d'aide pour planifier vos projets ?
+            Découvrir nos services
           </h2>
           <p className="mx-auto max-w-3xl font-inter text-lg text-muted-foreground">
-            Vous souhaitez aller plus loin dans votre organisation personnelle ou professionnelle ? 
             Nous proposons un accompagnement personnalisé pour vous guider dans la construction, 
             le suivi ou la mise en œuvre de vos projets.
           </p>
         </div>
 
-        <div ref={cardsRef} className="grid gap-8 md:grid-cols-2 max-w-6xl mx-auto">
+        <div ref={cardsRef} className="max-w-4xl mx-auto space-y-4">
           {services.map((service) => (
-            <Card
+            <div
               key={service.title}
-              className="card-bounce overflow-hidden border-none bg-card shadow-lg"
+              className="rounded-lg border border-border bg-card shadow-sm transition-all duration-300"
             >
-              <div className="p-8 space-y-6">
-                {/* Icon */}
-                <div className="flex justify-center">
-                  <div className="rounded-full bg-accent/20 p-4">
-                    <service.icon className="h-10 w-10 text-accent" strokeWidth={1.5} />
+              <button
+                onClick={() => toggleService(service.title)}
+                className="flex w-full items-center justify-between p-6 text-left"
+              >
+                <div className="flex items-center">
+                  <div className="mr-6 rounded-full bg-accent/20 p-3">
+                    <service.icon className="h-8 w-8 text-accent" strokeWidth={1.5} />
+                  </div>
+                  <h3 className="font-playfair text-2xl font-bold text-foreground">
+                    {service.title}
+                  </h3>
+                </div>
+                <ChevronDown
+                  className={`h-6 w-6 text-muted-foreground transition-transform duration-300 ${
+                    openService === service.title ? "rotate-180 text-accent" : ""
+                  }`}
+                />
+              </button>
+
+              {openService === service.title && (
+                <div className="p-6 pt-0">
+                  <div className="border-t border-border pt-6 space-y-4">
+                    <p className="font-inter text-base text-muted-foreground leading-relaxed">
+                      {service.intro}
+                    </p>
+                    <ul className="space-y-2 font-inter text-base text-muted-foreground">
+                      {service.description.map((item, index) => (
+                        <li key={index} className="flex items-start">
+                          <span className="mr-3 mt-1 h-2 w-2 rounded-full bg-accent"></span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="font-inter text-base text-muted-foreground leading-relaxed italic pt-2">
+                      {service.footer}
+                    </p>
+                    <div className="flex justify-end pt-4">
+                      <Link to="/contact">
+                        <Button className="hover-magnetic bg-accent text-accent-foreground font-inter hover:bg-accent/90">
+                          Réserver
+                        </Button>
+                      </Link>
+                    </div>
                   </div>
                 </div>
-
-                {/* Title */}
-                <h3 className="text-center font-playfair text-3xl font-bold text-foreground uppercase tracking-wide">
-                  {service.title}
-                </h3>
-
-                {/* Content */}
-                <div className="space-y-4">
-                  <p className="font-inter text-sm text-muted-foreground leading-relaxed">
-                    {service.intro}
-                  </p>
-                  <ul className="space-y-2 font-inter text-sm text-muted-foreground">
-                    {service.description.map((item, index) => (
-                      <li key={index} className="flex items-start">
-                        <span className="mr-2">•</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="font-inter text-sm text-muted-foreground leading-relaxed italic">
-                    {service.footer}
-                  </p>
-                </div>
-
-                {/* Button */}
-                <div className="flex justify-center pt-4">
-                  <Link to="/contact">
-                    <Button className="hover-magnetic bg-accent text-accent-foreground font-inter hover:bg-accent/90">
-                      Prendre un rendez-vous
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-            </Card>
+              )}
+            </div>
           ))}
         </div>
       </div>
