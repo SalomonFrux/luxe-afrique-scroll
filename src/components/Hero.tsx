@@ -55,9 +55,9 @@ const Hero = () => {
     });
   }, []);
 
-  const scrollToCollection = () => {
-    const collectionSection = document.getElementById("collection");
-    collectionSection?.scrollIntoView({ behavior: "smooth" });
+  const scrollToProducts = () => {
+    const productsSection = document.getElementById("products");
+    productsSection?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -96,14 +96,14 @@ const Hero = () => {
         </p>
         <div ref={buttonsRef} className="flex flex-col gap-4 sm:flex-row">
           <Button
-            onClick={scrollToCollection}
+            onClick={scrollToProducts}
             size="lg"
             className="hover-magnetic bg-secondary font-inter text-lg font-medium hover:bg-secondary/90"
           >
             Découvrir la Collection
           </Button>
           <Button
-            onClick={scrollToCollection}
+            onClick={scrollToProducts}
             size="lg"
             variant="outline"
             className="hover-magnetic border-2 border-background bg-transparent font-inter text-lg font-medium text-background hover:bg-background hover:text-primary"

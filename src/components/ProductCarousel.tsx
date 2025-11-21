@@ -2,48 +2,13 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import plannerNoir from "@/assets/planner-noir.jpg";
-import plannerTerracotta from "@/assets/planner-terracotta.jpg";
-import plannerSavane from "@/assets/planner-savane.jpg";
-import plannerVert from "@/assets/planner-vert.jpg";
-import plannerOr from "@/assets/planner-or.jpg";
+import { useNavigate } from "react-router-dom";
+import { products } from "@/data/products";
 
 const ProductCarousel = () => {
   const titleRef = useScrollReveal();
   const carouselRef = useScrollReveal(0.1);
-
-  const products = [
-    {
-      name: "Le Classique Noir",
-      price: "89€",
-      description: "Cuir pleine fleur, 240 pages ivoire",
-      image: plannerNoir,
-    },
-    {
-      name: "Terracotta Edition",
-      price: "109€",
-      description: "Édition limitée, motifs africains dorés",
-      image: plannerTerracotta,
-    },
-    {
-      name: "Savane Premium",
-      price: "129€",
-      description: "Cuir véritable, reliure artisanale",
-      image: plannerSavane,
-    },
-    {
-      name: "Héritage Vert",
-      price: "99€",
-      description: "Papier recyclé, couverture éco-responsable",
-      image: plannerVert,
-    },
-    {
-      name: "Collection Or",
-      price: "149€",
-      description: "Détails dorés, édition prestige",
-      image: plannerOr,
-    },
-  ];
+  const navigate = useNavigate();
 
   return (
     <section id="products" className="bg-background py-20">
@@ -83,9 +48,12 @@ const ProductCarousel = () => {
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="font-playfair text-3xl font-bold text-primary">
-                        {product.price}
+                        {product.price.toFixed(2)} CHF
                       </span>
-                      <Button className="hover-magnetic bg-primary font-inter hover:bg-primary/90">
+                      <Button 
+                        onClick={() => navigate(`/product/${product.id}`)}
+                        className="hover-magnetic bg-primary font-inter hover:bg-primary/90"
+                      >
                         Découvrir
                       </Button>
                     </div>
